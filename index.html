@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مطعم الذهب - تجربة فاخرة في عالم الطهي</title>
+    <meta name="description" content="مطعم الذهب يقدم تجربة طعام فاخرة في سوريا. اكتشف أرقى المأكولات مع أجواء راقية وخدمة استثنائية." />
+    <meta name="keywords" content="مطعم فاخر, مطعم سوريا, تجربة طعام, مأكولات راقية, مطعم الذهب" />
+    <link rel="canonical" href="https://golden-restaurant.com" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="مطعم الذهب - تجربة فاخرة في عالم الطهي" />
+    <meta property="og:description" content="اكتشف أرقى المأكولات مع أجواء راقية وخدمة استثنائية في قلب سوريا." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://golden-restaurant.com" />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0A0A0A;
+            color: #f5f5f5;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFC107;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E53935;
+        }
+
+        /* ===== COLORS ===== */
+        :root {
+            --black: #0A0A0A;
+            --gold: #FFC107;
+            --gold-dark: #e6a800;
+            --red: #E53935;
+            --red-dark: #c62828;
+            --white: #f5f5f5;
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --shadow-gold: 0 8px 32px rgba(255, 193, 7, 0.25);
+            --shadow-red: 0 8px 32px rgba(229, 57, 53, 0.3);
+        }
+
+        /* ===== GLASSMORPHISM ===== */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+        }
+
+        .glass-light {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px) saturate(160%);
+            -webkit-backdrop-filter: blur(12px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+        }
+
+        /* ===== NEUMORPHISM ===== */
+        .neumorph {
+            background: #141414;
+            border-radius: 20px;
+            box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.7), -8px -8px 20px rgba(255, 255, 255, 0.04);
+        }
+
+        .neumorph-gold {
+            background: #141414;
+            border-radius: 20px;
+            box-shadow: 8px 8px 24px rgba(0, 0, 0, 0.8), -8px -8px 24px rgba(255, 193, 7, 0.06);
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 193, 7, 0.12);
+            padding: 10px 0;
+            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .navbar.scrolled .nav-logo {
+            font-size: 1.3rem;
+        }
+
+        .nav-logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFC107, #e6a800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-logo span {
+            background: none;
+            -webkit-text-fill-color: #f5f5f5;
+            color: #f5f5f5;
+            font-weight: 300;
+        }
+
+        .nav-link {
+            position: relative;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 6px 0;
+            transition: color 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #FFC107, #E53935);
+            transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover {
+            color: #FFC107;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: #FFC107;
+        }
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 28px;
+            height: 2.5px;
+            background: #FFC107;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: #0A0A0A;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(255, 193, 7, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(229, 57, 53, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(255, 193, 7, 0.04) 0%, transparent 40%);
+            background-color: #0A0A0A;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23FFC107" fill-opacity="0.03"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+            opacity: 0.5;
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 193, 7, 0.3), transparent);
+            animation: floatParticle 12s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .particle:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: -5%;
+            right: -5%;
+            animation-delay: 0s;
+            animation-duration: 18s;
+        }
+        .particle:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            bottom: 10%;
+            left: -3%;
+            animation-delay: -4s;
+            animation-duration: 14s;
+            background: radial-gradient(circle, rgba(229, 57, 53, 0.2), transparent);
+        }
+        .particle:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            top: 40%;
+            right: 20%;
+            animation-delay: -8s;
+            animation-duration: 16s;
+        }
+
+        @keyframes floatParticle {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(30px, -40px) scale(1.05);
+            }
+            50% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+            75% {
+                transform: translate(40px, 30px) scale(1.02);
+            }
+        }
+
+        /* Hero content */
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 120px 0 80px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 193, 7, 0.12);
+            border: 1px solid rgba(255, 193, 7, 0.2);
+            border-radius: 50px;
+            padding: 6px 24px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #FFC107;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 8vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -1px;
+            animation: fadeInUp 0.8s ease 0.1s forwards;
+            opacity: 0;
+        }
+
+        .hero-title .gold {
+            background: linear-gradient(135deg, #FFC107, #f5a800, #FFC107);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmerGold 4s ease-in-out infinite;
+        }
+
+        @keyframes shimmerGold {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 36px;
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #FFC107, #e6a800);
+            color: #0A0A0A;
+            font-weight: 800;
+            font-size: 1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 4px 24px rgba(255, 193, 7, 0.35);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #e6a800, #FFC107);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 40px rgba(255, 193, 7, 0.5);
+        }
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+        .btn-primary span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background: transparent;
+            color: #f5f5f5;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            text-decoration: none;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-secondary:hover {
+            border-color: #FFC107;
+            color: #FFC107;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px rgba(255, 193, 7, 0.15);
+        }
+
+        .btn-red {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #E53935, #c62828);
+            color: #fff;
+            font-weight: 800;
+            font-size: 1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 4px 24px rgba(229, 57, 53, 0.35);
+            text-decoration: none;
+        }
+
+        .btn-red:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 40px rgba(229, 57, 53, 0.5);
+        }
+
+        /* Hero stats floating */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 480px;
+            margin-top: 48px;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .hero-stat {
+            text-align: center;
+            padding: 16px 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+        }
+
+        .hero-stat:hover {
+            background: rgba(255, 193, 7, 0.06);
+            border-color: rgba(255, 193, 7, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .hero-stat .number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #FFC107;
+            display: block;
+        }
+
+        .hero-stat .label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hero image placeholder */
+        .hero-image-wrap {
+            position: relative;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-image-wrap .hero-img {
+            width: 100%;
+            max-width: 560px;
+            border-radius: 24px;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(255, 193, 7, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.6s ease;
+        }
+
+        .hero-image-wrap .hero-img:hover {
+            transform: scale(1.01);
+            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.7), 0 0 80px rgba(255, 193, 7, 0.08);
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 193, 7, 0.12);
+            border-radius: 16px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        .floating-card:nth-child(2) {
+            bottom: 10%;
+            right: -5%;
+            animation-delay: -2s;
+        }
+        .floating-card:nth-child(3) {
+            top: 15%;
+            left: -8%;
+            animation-delay: -4s;
+        }
+
+        @keyframes floatCard {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .floating-card i {
+            font-size: 1.6rem;
+            color: #FFC107;
+        }
+        .floating-card .text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #f5f5f5;
+        }
+        .floating-card .sub {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .section-title .gold {
+            background: linear-gradient(135deg, #FFC107, #e6a800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.5);
+            max-width: 560px;
+            line-height: 1.8;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(255, 193, 7, 0.08);
+            border: 1px solid rgba(255, 193, 7, 0.12);
+            border-radius: 50px;
+            padding: 4px 18px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #FFC107;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        /* ===== MENU CARDS ===== */
+        .menu-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 28px 24px;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 3px;
+            height: 0;
+            background: linear-gradient(180deg, #FFC107, #E53935);
+            transition: height 0.5s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 193, 7, 0.15);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .menu-card:hover::before {
+            height: 100%;
+        }
+
+        .menu-card .icon {
+            font-size: 2.4rem;
+            color: #FFC107;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .menu-card .name {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #f5f5f5;
+            margin-bottom: 4px;
+        }
+
+        .menu-card .desc {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.6;
+        }
+
+        .menu-card .price {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #FFC107;
+            margin-top: 12px;
+            display: block;
+        }
+
+        .menu-card .tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: #E53935;
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 14px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== SERVICES ===== */
+        .service-card {
+            text-align: center;
+            padding: 36px 24px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 193, 7, 0.12);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 193, 7, 0.03);
+        }
+
+        .service-card .icon-wrap {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background: rgba(255, 193, 7, 0.06);
+            border: 1px solid rgba(255, 193, 7, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #FFC107;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover .icon-wrap {
+            background: rgba(255, 193, 7, 0.12);
+            border-color: rgba(255, 193, 7, 0.2);
+            transform: scale(1.05);
+        }
+
+        .service-card h4 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.7;
+        }
+
+        /* ===== FEATURES ===== */
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+
+        .feature-item:hover {
+            padding-right: 12px;
+        }
+
+        .feature-item .icon {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 193, 7, 0.06);
+            border: 1px solid rgba(255, 193, 7, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #FFC107;
+        }
+
+        .feature-item h5 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .feature-item p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.6;
+        }
+
+        /* ===== STATISTICS ===== */
+        .stat-item {
+            text-align: center;
+            padding: 32px 16px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.4s ease;
+        }
+
+        .stat-item:hover {
+            border-color: rgba(255, 193, 7, 0.1);
+            background: rgba(255, 193, 7, 0.02);
+            transform: translateY(-4px);
+        }
+
+        .stat-item .number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFC107, #E53935);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-item .label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 600;
+            margin-top: 8px;
+            display: block;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonial-card {
+            padding: 32px 28px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.5s ease;
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(255, 193, 7, 0.1);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+        }
+
+        .testimonial-card .stars {
+            color: #FFC107;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-card blockquote {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-card .author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .testimonial-card .author .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(229, 57, 53, 0.2));
+            border: 2px solid rgba(255, 193, 7, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #FFC107;
+        }
+
+        .testimonial-card .author .name {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-card .author .role {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ===== PARTNERS ===== */
+        .partner-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.4s ease;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 1px;
+            min-height: 80px;
+            text-align: center;
+        }
+
+        .partner-logo:hover {
+            border-color: rgba(255, 193, 7, 0.12);
+            background: rgba(255, 193, 7, 0.03);
+            transform: translateY(-4px);
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .partner-logo.gold-text {
+            color: rgba(255, 193, 7, 0.3);
+        }
+        .partner-logo.gold-text:hover {
+            color: rgba(255, 193, 7, 0.6);
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            border-color: rgba(255, 193, 7, 0.15);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+        }
+
+        .gallery-item .placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.05);
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.02), rgba(229, 57, 53, 0.02));
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(10, 10, 10, 0.8));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .gallery-item .overlay span {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #f5f5f5;
+        }
+
+        /* ===== VIDEO ===== */
+        .video-wrapper {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            background: #141414;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-wrapper .play-btn {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 10, 10, 0.4);
+            backdrop-filter: blur(4px);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: none;
+            color: #fff;
+        }
+
+        .video-wrapper .play-btn:hover {
+            background: rgba(10, 10, 10, 0.2);
+        }
+
+        .video-wrapper .play-btn .circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 193, 7, 0.15);
+            border: 2px solid rgba(255, 193, 7, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            color: #FFC107;
+            transition: all 0.4s ease;
+        }
+
+        .video-wrapper .play-btn:hover .circle {
+            background: rgba(255, 193, 7, 0.2);
+            border-color: rgba(255, 193, 7, 0.4);
+            transform: scale(1.05);
+            box-shadow: 0 0 60px rgba(255, 193, 7, 0.15);
+        }
+
+        /* ===== BENEFITS ===== */
+        .benefit-card {
+            padding: 32px 28px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.5s ease;
+            text-align: center;
+        }
+
+        .benefit-card:hover {
+            border-color: rgba(255, 193, 7, 0.1);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 193, 7, 0.02);
+        }
+
+        .benefit-card .icon {
+            font-size: 2.6rem;
+            color: #FFC107;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .benefit-card h4 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .benefit-card p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.7;
+        }
+
+        /* ===== CONTACT / BOOKING ===== */
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 6px;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #f5f5f5;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            border-color: rgba(255, 193, 7, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.04);
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-form select option {
+            background: #0A0A0A;
+            color: #f5f5f5;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .contact-info-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-info-item .icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 193, 7, 0.06);
+            border: 1px solid rgba(255, 193, 7, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #FFC107;
+            flex-shrink: 0;
+        }
+
+        .contact-info-item .text {
+            font-size: 0.95rem;
+        }
+        .contact-info-item .sub {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Map placeholder */
+        .map-placeholder {
+            width: 100%;
+            height: 220px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.04), rgba(229, 57, 53, 0.04));
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+        }
+
+        .map-placeholder iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(1) invert(0.9) hue-rotate(180deg);
+            opacity: 0.7;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 60px 0 30px;
+            background: #060606;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFC107, #e6a800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+
+        .footer-logo span {
+            background: none;
+            -webkit-text-fill-color: #f5f5f5;
+            color: #f5f5f5;
+            font-weight: 300;
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer h5 {
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #f5f5f5;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            padding: 4px 0;
+            font-size: 0.9rem;
+        }
+
+        .footer a:hover {
+            color: #FFC107;
+        }
+
+        .footer .social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-left: 8px;
+        }
+
+        .footer .social a:hover {
+            background: rgba(255, 193, 7, 0.06);
+            border-color: rgba(255, 193, 7, 0.12);
+            color: #FFC107;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            padding-top: 24px;
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .floating-card {
+                display: none;
+            }
+            .hero-image-wrap .hero-img {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 340px;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.98);
+                backdrop-filter: blur(24px);
+                padding: 80px 32px 40px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+                transition: right 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+                border-left: 1px solid rgba(255, 255, 255, 0.04);
+                overflow-y: auto;
+                display: flex !important;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-link {
+                font-size: 1.1rem;
+                padding: 12px 0;
+                width: 100%;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+
+            .hero-stat .number {
+                font-size: 1.4rem;
+            }
+
+            .btn-primary,
+            .btn-secondary,
+            .btn-red {
+                padding: 14px 28px;
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .stat-item .number {
+                font-size: 2.2rem;
+            }
+
+            .floating-card {
+                display: none;
+            }
+
+            .footer {
+                padding: 40px 0 20px;
+            }
+
+            .footer .grid {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            .hero-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+            .hero-stat {
+                padding: 12px 8px;
+            }
+            .hero-stat .number {
+                font-size: 1.2rem;
+            }
+            .hero-stat .label {
+                font-size: 0.65rem;
+            }
+            .hero-cta {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .hero-cta .btn-primary,
+            .hero-cta .btn-secondary,
+            .hero-cta .btn-red {
+                justify-content: center;
+            }
+            .menu-card {
+                padding: 20px 16px;
+            }
+            .testimonial-card {
+                padding: 24px 18px;
+            }
+        }
+
+        /* ===== LOADING SKELETON ===== */
+        .skeleton {
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.02) 25%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.02) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+            border-radius: 12px;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            animation: bounceDown 2s infinite;
+        }
+
+        .scroll-indicator .line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(180deg, rgba(255, 193, 7, 0.2), transparent);
+        }
+
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(8px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="القائمة الرئيسية">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <a href="#" class="nav-logo" aria-label="مطعم الذهب - الرئيسية">
+                الذهب<span>.</span>
+            </a>
+
+            <div class="nav-links hidden md:flex items-center gap-8" id="navLinks">
+                <a href="#menu" class="nav-link">القائمة</a>
+                <a href="#services" class="nav-link">الخدمات</a>
+                <a href="#features" class="nav-link">المميزات</a>
+                <a href="#testimonials" class="nav-link">آراء العملاء</a>
+                <a href="#benefits" class="nav-link">لماذا نحن</a>
+                <a href="#contact" class="nav-link">تواصل</a>
+                <a href="#contact" class="btn-primary text-sm !px-5 !py-2.5" style="font-size:0.85rem;">
+                    <span>احجز الآن</span>
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+
+            <div class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة" role="button" tabindex="0">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero" aria-label="القسم الرئيسي">
+        <div class="hero-bg">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 hero-content relative">
+            <div class="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Left -->
+                <div>
+                    <div class="hero-badge">
+                        <i class="fas fa-star text-xs ml-1"></i>
+                        تجربة طعام فاخرة
+                    </div>
+
+                    <h1 class="hero-title">
+                        حيث <span class="gold">الذوق</span> يلتقي<br />
+                        <span class="gold">التميز</span>
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        اكتشف عالمًا من النكهات الأصيلة في مطعم الذهب. نقدم لكم تجربة طعام راقية
+                        تجمع بين المأكولات الشرقية والغربية بأسلوب عصري فريد.
+                    </p>
+
+                    <div class="hero-cta">
+                        <a href="#contact" class="btn-primary">
+                            <span>احجز طاولتك الآن</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                        <a href="#menu" class="btn-secondary">
+                            <i class="fas fa-utensils"></i>
+                            استكشف القائمة
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <span class="number" data-count="15">0</span>
+                            <span class="label">سنوات من التميز</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="number" data-count="120">0</span>
+                            <span class="label">صنف مميز</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="number" data-count="8">0</span>
+                            <span class="label">جوائز حصدناها</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right -->
+                <div class="hero-image-wrap relative">
+                    <img
+                    src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80"
+                    alt="ديكور مطعم الذهب الفاخر"
+                    class="hero-img"
+                    loading="lazy"
+                    />
+
+                    <div class="floating-card" style="bottom:10%; right:-5%;">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <div class="text">4.9 / 5.0</div>
+                            <div class="sub">تقييم العملاء</div>
+                        </div>
+                    </div>
+
+                    <div class="floating-card" style="top:15%; left:-8%;">
+                        <i class="fas fa-chef-hat"></i>
+                        <div>
+                            <div class="text">شيف عالمي</div>
+                            <div class="sub">خبرة 20 عامًا</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>مرر لأسفل</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <!-- ===== MENU ===== -->
+    <section class="py-20 md:py-28" id="menu" aria-label="قائمة الطعام">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="section-badge"><i class="fas fa-utensils ml-1"></i> قائمتنا</span>
+                <h2 class="section-title">
+                    أطباقنا <span class="gold">المميزة</span>
+                </h2>
+                <p class="section-subtitle mx-auto">
+                    تشكيلة مختارة من أرقى المأكولات التي أعدها نخبة من أمهر الطهاة
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <div class="menu-card fade-up">
+                    <span class="tag">الأكثر طلبًا</span>
+                    <span class="icon">🥩</span>
+                    <h4 class="name">شريحة لحم أنجوس</h4>
+                    <p class="desc">لحم أنجوس مشوي على الفحم مع صلصة خاصة وخضروات موسمية</p>
+                    <span class="price">85,000 SYP</span>
+                </div>
+
+                <div class="menu-card fade-up" style="transition-delay:0.1s;">
+                    <span class="icon">🍣</span>
+                    <h4 class="name">سوشي مختار</h4>
+                    <p class="desc">تشكيلة من أرقى أنواع السوشي مع سمك طازج وأرز ياباني</p>
+                    <span class="price">120,000 SYP</span>
+                </div>
+
+                <div class="menu-card fade-up" style="transition-delay:0.2s;">
+                    <span class="tag">جديد</span>
+                    <span class="icon">🍤</span>
+                    <h4 class="name">جمبري بالثوم</h4>
+                    <p class="desc">جمبري طازج مشوي مع صلصة الثوم والزبدة والأعشاب العطرية</p>
+                    <span class="price">95,000 SYP</span>
+                </div>
+
+                <div class="menu-card fade-up" style="transition-delay:0.3s;">
+                    <span class="icon">🍝</span>
+                    <h4 class="name">باستا البحر الأبيض</h4>
+                    <p class="desc">باستا طازجة مع مأكولات بحرية وصلصة كريمية خفيفة</p>
+                    <span class="price">75,000 SYP</span>
+                </div>
+
+                <div class="menu-card fade-up" style="transition-delay:0.4s;">
+                    <span class="icon">🥗</span>
+                    <h4 class="name">سلطة الذهب</h4>
+                    <p class="desc">سلطة غنية بالخضروات العضوية مع جبن الماعز والمكسرات</p>
+                    <span class="price">45,000 SYP</span>
+                </div>
+
+                <div class="menu-card fade-up" style="transition-delay:0.5s;">
+                    <span class="icon">🍰</span>
+                    <h4 class="name">تيراميسو الذهب</h4>
+                    <p class="desc">حلوى إيطالية فاخرة بطبقات من القهوة والكريمة والكاكاو</p>
+                    <span class="price">35,000 SYP</span>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#contact" class="btn-secondary">
+                    <i class="fas fa-eye"></i>
+                    عرض القائمة الكاملة
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="py-20 md:py-28 bg-[#0D0D0D]" id="services" aria-label="خدماتنا">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="section-badge"><i class="fas fa-concierge-bell ml-1"></i> خدماتنا</span>
+                <h2 class="section-title">
+                    نقدم <span class="gold">أكثر</span> من مجرد طعام
+                </h2>
+                <p class="section-subtitle mx-auto">
+                    تجربة متكاملة تجمع بين المذاق الرائع والخدمة الاستثنائية والأجواء الساحرة
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="service-card fade-up">
+                    <div class="icon-wrap"><i class="fas fa-utensils"></i></div>
+                    <h4>قائمة متنوعة</h4>
+                    <p>تشكيلة واسعة من الأطباق العالمية والمحلية بأعلى معايير الجودة</p>
+                </div>
+
+                <div class="service-card fade-up" style="transition-delay:0.1s;">
+                    <div class="icon-wrap"><i class="fas fa-wine-glass-alt"></i></div>
+                    <h4>مشروبات راقية</h4>
+                    <p>مجموعة مختارة من العصائر الطبيعية والمشروبات الفاخرة</p>
+                </div>
+
+                <div class="service-card fade-up" style="transition-delay:0.2s;">
+                    <div class="icon-wrap"><i class="fas fa-music"></i></div>
+                    <h4>أجواء ساحرة</h4>
+                    <p>ديكور عصري مع إضاءة هادئة وموسيقى راقية تضفي جوًا مميزًا</p>
+                </div>
+
+                <div class="service-card fade-up" style="transition-delay:0.3s;">
+                    <div class="icon-wrap"><i class="fas fa-user-tie"></i></div>
+                    <h4>خدمة احترافية</h4>
+                    <p>فريق مدرب على أعلى مستوى لتقديم خدمة استثنائية لكل ضيف</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="py-20 md:py-28" id="features" aria-label="مميزات المطعم">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div>
+                    <span class="section-badge"><i class="fas fa-crown ml-1"></i> مميزاتنا</span>
+                    <h2 class="section-title">
+                        لماذا <span class="gold">مطعم الذهب</span> هو اختيارك الأمثل
+                    </h2>
+                    <p class="text-[rgba(255,255,255,0.4)] text-lg mb-8 leading-relaxed">
+                        نضع معايير الجودة والتميز في مقدمة أولوياتنا لنمنحك تجربة لا تُنسى
+                    </p>
+
+                    <div class="space-y-1">
+                        <div class="feature-item">
+                            <div class="icon"><i class="fas fa-check-circle"></i></div>
+                            <div>
+                                <h5>مكونات طازجة يوميًا</h5>
+                                <p>نختار أفضل المكونات الطازجة من مصادر موثوقة لضمان جودة كل طبق</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="icon"><i class="fas fa-award"></i></div>
+                            <div>
+                                <h5>طهاة عالميون</h5>
+                                <p>فريق من الطهاة ذوي الخبرة العالمية يبتكرون أطباقًا فريدة من نوعها</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="icon"><i class="fas fa-leaf"></i></div>
+                            <div>
+                                <h5>خيارات صحية</h5>
+                                <p>نوفر أطباقًا صحية تلبي احتياجات جميع العملاء بمن فيهم النباتيون</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                            <div>
+                                <h5>أعلى معايير النظافة</h5>
+                                <p>نلتزم بأعلى معايير الصحة والسلامة الغذائية في جميع مراحل التحضير</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="glass p-6 rounded-3xl">
+                        <img
+                        src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80"
+                        alt="ديكور داخلي لمطعم الذهب"
+                        class="w-full rounded-2xl"
+                        loading="lazy"
+                        />
+                        <div class="absolute -bottom-4 -left-4 glass px-6 py-4 rounded-2xl">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check-circle text-[#FFC107] text-2xl"></i>
+                                <div>
+                                    <div class="font-bold text-lg">100%</div>
+                                    <div class="text-xs text-[rgba(255,255,255,0.3)]">رضا العملاء</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATISTICS ===== -->
+    <section class="py-16 md:py-20 bg-[#0D0D0D]" aria-label="إحصائيات المطعم">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="stat-item fade-up">
+                    <span class="number" data-count="15000">0</span>
+                    <span class="label">عميل سعيد</span>
+                </div>
+                <div class="stat-item fade-up" style="transition-delay:0.1s;">
+                    <span class="number" data-count="320">0</span>
+                    <span class="label">صنف طعام</span>
+                </div>
+                <div class="stat-item fade-up" style="transition-delay:0.2s;">
+                    <span class="number" data-count="45">0</span>
+                    <span class="label">شيف محترف</span>
+                </div>
+                <div class="stat-item fade-up" style="transition-delay:0.3s;">
+                    <span class="number" data-count="8">0</span>
+                    <span class="label">جوائز دولية</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="py-20 md:py-28" id="testimonials" aria-label="آراء العملاء">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="section-badge"><i class="fas fa-quote-right ml-1"></i> آراء العملاء</span>
+                <h2 class="section-title">
+                    ماذا يقول <span class="gold">عملاؤنا</span>
+                </h2>
+                <p class="section-subtitle mx-auto">
+                    كلمات من قلب تجارب حقيقية تعكس جودة خدماتنا ومذاق أطباقنا
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="testimonial-card fade-up">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <blockquote>"أفضل تجربة طعام في سوريا بلا منازع. الأجواء راقية والخدمة ممتازة والطعام لا يُقاوم."</blockquote>
+                    <div class="author">
+                        <div class="avatar">م</div>
+                        <div>
+                            <div class="name">محمد الحسن</div>
+                            <div class="role">عميل دائم</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-up" style="transition-delay:0.1s;">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <blockquote>"تشكيلة الأطباق رائعة والأسعار مناسبة جدًا للجودة المقدمة. أنصح الجميع بتجربة مطعم الذهب."</blockquote>
+                    <div class="author">
+                        <div class="avatar">س</div>
+                        <div>
+                            <div class="name">سارة خالد</div>
+                            <div class="role">خبيرة طعام</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-up" style="transition-delay:0.2s;">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <blockquote>"مكان مثالي للعائلات والأصدقاء. الأجواء عائلية والخدمة سريعة والطعام شهي جدًا."</blockquote>
+                    <div class="author">
+                        <div class="avatar">أ</div>
+                        <div>
+                            <div class="name">أحمد رضوان</div>
+                            <div class="role">زائر متكرر</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PARTNERS ===== -->
+    <section class="py-16 md:py-20 bg-[#0D0D0D]" aria-label="شركاء النجاح">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="section-badge"><i class="fas fa-handshake ml-1"></i> شركاؤنا</span>
+                <h3 class="text-2xl font-bold">نحن نعمل مع <span class="gold">أفضل العلامات</span></h3>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <div class="partner-logo gold-text">مطعم الفهد</div>
+                <div class="partner-logo gold-text">فندق الشام</div>
+                <div class="partner-logo gold-text">شركة الذوق</div>
+                <div class="partner-logo gold-text">مطعم الأرز</div>
+                <div class="partner-logo gold-text">كافيه روز</div>
+                <div class="partner-logo gold-text">فندق الأموي</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="py-20 md:py-28" id="gallery" aria-label="معرض الصور">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="section-badge"><i class="fas fa-images ml-1"></i> المعرض</span>
+                <h2 class="section-title">
+                    لحظات من <span class="gold">مطعمنا</span>
+                </h2>
+                <p class="section-subtitle mx-auto">
+                    جولة بصرية في أرجاء مطعم الذهب واكتشف جمال التفاصيل
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="gallery-item fade-up">
+                    <div class="placeholder"><i class="fas fa-utensils"></i></div>
+                    <div class="overlay"><span>أطباقنا الشهية</span></div>
+                </div>
+                <div class="gallery-item fade-up" style="transition-delay:0.1s;">
+                    <div class="placeholder"><i class="fas fa-wine-bottle"></i></div>
+                    <div class="overlay"><span>مشروبات راقية</span></div>
+                </div>
+                <div class="gallery-item fade-up" style="transition-delay:0.2s;">
+                    <div class="placeholder"><i class="fas fa-couch"></i></div>
+                    <div class="overlay"><span>أجواء فاخرة</span></div>
+                </div>
+                <div class="gallery-item fade-up" style="transition-delay:0.3s;">
+                    <div class="placeholder"><i class="fas fa-chef"></i></div>
+                    <div class="overlay"><span>طهاة محترفون</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VIDEO ===== -->
+    <section class="py-12 md:py-16 bg-[#0D0D0D]" aria-label="فيديو تعريفي">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="video-wrapper fade-up">
+                <div class="play-btn" id="videoPlayBtn" role="button" tabindex="0" aria-label="تشغيل الفيديو">
+                    <div class="circle">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="absolute bottom-4 right-4 left-4 text-center text-xs text-[rgba(255,255,255,0.2)]">
+                    <i class="fas fa-video ml-1"></i> جولة في مطعم الذهب
+                </div>
+                <!-- Video placeholder - replace src with actual video -->
+                <video
+                id="heroVideo"
+                class="w-full h-full object-cover"
+                poster=""
+                style="display:none;"
+                controls
+                >
+                <source src="#" type="video/mp4" />
+                متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+        </div>
+    </div>
+</section>
+
+<!-- ===== BENEFITS (Syrian Restaurant Owners) ===== -->
+<section class="py-20 md:py-28" id="benefits" aria-label="فوائد الموقع الإلكتروني للمطاعم">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="section-badge"><i class="fas fa-rocket ml-1"></i> لأصحاب المطاعم</span>
+            <h2 class="section-title">
+                موقع إلكتروني <span class="gold">مطعمك</span> يغير كل شيء
+            </h2>
+            <p class="section-subtitle mx-auto">
+                في سوريا، امتلاك موقع احترافي لمطعمك ليس رفاهية بل ضرورة للنمو والتميز
+            </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="benefit-card fade-up">
+                <span class="icon"><i class="fas fa-mobile-alt"></i></span>
+                <h4>ظهور رقمي 24/7</h4>
+                <p>مطعمك متاح للعملاء في أي وقت ومن أي مكان، مما يزيد من فرص الحجوزات والطلبات</p>
+            </div>
+
+            <div class="benefit-card fade-up" style="transition-delay:0.1s;">
+                <span class="icon"><i class="fas fa-chart-line"></i></span>
+                <h4>زيادة المبيعات</h4>
+                <p>عرض قائمتك وعروضك الخاصة يجذب المزيد من العملاء ويرفع نسبة الإقبال على مطعمك</p>
+            </div>
+
+            <div class="benefit-card fade-up" style="transition-delay:0.2s;">
+                <span class="icon"><i class="fas fa-users"></i></span>
+                <h4>بناء قاعدة عملاء</h4>
+                <p>اجمع بيانات العملاء وابنِ علاقة دائمة معهم عبر العروض الحصرية والتواصل المباشر</p>
+            </div>
+
+            <div class="benefit-card fade-up" style="transition-delay:0.3s;">
+                <span class="icon"><i class="fas fa-trophy"></i></span>
+                <h4>تميز عن المنافسين</h4>
+                <p>موقع احترافي يضع مطعمك في مصاف العلامات الراقية ويمنحك ميزة تنافسية قوية</p>
+            </div>
+
+            <div class="benefit-card fade-up" style="transition-delay:0.4s;">
+                <span class="icon"><i class="fas fa-credit-card"></i></span>
+                <h4>حجوزات وطلبات أونلاين</h4>
+                <p>سهل على عملائك حجز الطاولات أو طلب الطعام عبر الإنترنت بخطوات بسيطة</p>
+            </div>
+
+            <div class="benefit-card fade-up" style="transition-delay:0.5s;">
+                <span class="icon"><i class="fas fa-bullhorn"></i></span>
+                <h4>تسويق فعال</h4>
+                <p>استخدم موقعك كأداة تسويقية قوية لعرض عروضك وفعالياتك وجذب شريحة أوسع</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="#contact" class="btn-red">
+                <i class="fas fa-comment"></i>
+                تواصل مع خبرائنا الآن
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT / BOOKING ===== -->
+<section class="py-20 md:py-28 bg-[#0D0D0D]" id="contact" aria-label="التواصل والحجز">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="section-badge"><i class="fas fa-calendar-check ml-1"></i> احجز الآن</span>
+            <h2 class="section-title">
+                تواصل <span class="gold">معنا</span>
+            </h2>
+            <p class="section-subtitle mx-auto">
+                احجز طاولتك أو استفسر عن خدماتنا، فريقنا في انتظارك لتقديم أفضل تجربة
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12">
+            <!-- Form -->
+            <div class="glass p-8 md:p-10 rounded-3xl">
+                <h4 class="text-2xl font-bold mb-6">أرسل لنا رسالة</h4>
+                <form class="contact-form" id="contactForm" novalidate>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" placeholder="أدخل اسمك" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" placeholder="09XX XXX XXX" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" placeholder="example@email.com" />
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">الموضوع</label>
+                        <select id="subject">
+                            <option value="booking">حجز طاولة</option>
+                            <option value="inquiry">استفسار عام</option>
+                            <option value="offer">عرض خاص</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">الرسالة</label>
+                        <textarea id="message" rows="4" placeholder="اكتب رسالتك هنا..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-full justify-center">
+                        <span>إرسال الرسالة</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Contact Info + Map -->
+            <div>
+                <div class="glass p-8 md:p-10 rounded-3xl mb-8">
+                    <h4 class="text-2xl font-bold mb-6">معلومات التواصل</h4>
+
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <div class="text">دمشق - سوريا</div>
+                            <div class="sub">شارع المطار، بناية الذهب</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <div class="text">+963 11 123 4567</div>
+                            <div class="sub">متاح من 10 صباحًا حتى 12 منتصف الليل</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <div class="text">info@golden-restaurant.com</div>
+                            <div class="sub">نرد على جميع الاستفسارات خلال 24 ساعة</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <div class="text">ساعات العمل</div>
+                            <div class="sub">يوميًا 10:00 صباحًا – 12:00 منتصف الليل</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="map-placeholder rounded-3xl overflow-hidden border border-[rgba(255,255,255,0.04)]">
+                    <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d106190.99630600998!2d36.215281332731064!3d33.51233256930874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1518e6dc413cc6a7%3A0x6b9f66ebd1e394f2!2sDamascus%2C%20Syria!5e0!3m2!1sen!2s!4v1700000000000"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="موقع مطعم الذهب على الخريطة"
+                ></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" role="contentinfo">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-10">
+            <div>
+                <a href="#" class="footer-logo">الذهب<span>.</span></a>
+                <p class="mt-4 max-w-xs">
+                    مطعم الذهب يقدم تجربة طعام فاخرة تجمع بين الأصالة والحداثة في قلب سوريا.
+                </p>
+                <div class="social mt-4 flex">
+                    <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="تيك توك"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h5>روابط سريعة</h5>
+                <a href="#menu">قائمة الطعام</a>
+                <a href="#services">الخدمات</a>
+                <a href="#features">المميزات</a>
+                <a href="#testimonials">آراء العملاء</a>
+                <a href="#contact">تواصل معنا</a>
+            </div>
+
+            <div>
+                <h5>الدعم</h5>
+                <a href="#contact">الأسئلة الشائعة</a>
+                <a href="#contact">سياسة الخصوصية</a>
+                <a href="#contact">شروط الاستخدام</a>
+                <a href="#contact">الحجوزات</a>
+                <a href="#contact">الوظائف</a>
+            </div>
+
+            <div>
+                <h5>النشرة البريدية</h5>
+                <p class="text-sm">اشترك لتصلك أحدث العروض والفعاليات الحصرية</p>
+                <form class="mt-4 flex" id="newsletterForm">
+                    <input
+                    type="email"
+                    placeholder="بريدك الإلكتروني"
+                    class="flex-1 px-4 py-3 rounded-r-2xl bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)] text-white text-sm focus:outline-none focus:border-[rgba(255,193,7,0.2)]"
+                    required
+                    />
+                    <button type="submit" class="btn-primary !rounded-l-2xl !rounded-r-none !px-5 !py-3 text-sm">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 مطعم الذهب. جميع الحقوق محفوظة. <span class="text-[rgba(255,255,255,0.05)]">|</span> تصميم وتطوير <span class="text-[rgba(255,193,7,0.2)]">فريق الذهب</span></p>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', function() {
+            const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            if (currentScroll > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // ===== MOBILE MENU =====
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileBtn.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                mobileBtn.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ===== SMOOTH SCROLL for nav links =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    const offsetTop = target.getBoundingClientRect().top + window.pageYOffset - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== SCROLL REVEAL (Fade Up) =====
+        const fadeElements = document.querySelectorAll('.fade-up');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        fadeElements.forEach(el => revealObserver.observe(el));
+
+        // ===== COUNTER ANIMATION =====
+        const counters = document.querySelectorAll('[data-count]');
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-count'));
+                    const duration = 2000;
+                    const startTime = performance.now();
+
+                    function updateCounter(currentTime) {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        // Ease out cubic
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const current = Math.floor(eased * target);
+
+                        if (target >= 1000) {
+                            el.textContent = current.toLocaleString() + '+';
+                        } else {
+                            el.textContent = current + '+';
+                        }
+
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            if (target >= 1000) {
+                                el.textContent = target.toLocaleString() + '+';
+                            } else {
+                                el.textContent = target + '+';
+                            }
+                        }
+                    }
+                    requestAnimationFrame(updateCounter);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        counters.forEach(c => counterObserver.observe(c));
+
+        // ===== VIDEO PLAY =====
+        const videoBtn = document.getElementById('videoPlayBtn');
+        const video = document.getElementById('heroVideo');
+
+        if (videoBtn && video) {
+            videoBtn.addEventListener('click', function() {
+                // For demo, we show a placeholder message since we don't have a real video
+                // In production, you'd replace with actual video source
+                alert('🎬 فيديو تعريفي لمطعم الذهب - قيد التحميل.\nيمكنك استبدال هذا الفيديو برابط فيديو حقيقي.');
+                // Example of how to play a video:
+                // video.style.display = 'block';
+                // this.style.display = 'none';
+                // video.src = 'your-video-url.mp4';
+                // video.play();
+            });
+        }
+
+        // ===== CONTACT FORM =====
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                if (!name || !message) {
+                    alert('الرجاء ملء جميع الحقول المطلوبة.');
+                    return;
+                }
+
+                // Simulate sending
+                const btn = this.querySelector('button[type="submit"]');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<span>جاري الإرسال...</span><i class="fas fa-spinner fa-spin"></i>';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    btn.innerHTML = '<span>تم الإرسال بنجاح!</span><i class="fas fa-check"></i>';
+                    btn.style.background = 'linear-gradient(135deg, #4CAF50, #388E3C)';
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.style.background = '';
+                        btn.disabled = false;
+                        contactForm.reset();
+                    }, 2500);
+                }, 1500);
+            });
+        }
+
+        // ===== NEWSLETTER FORM =====
+        const newsletterForm = document.getElementById('newsletterForm');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const input = this.querySelector('input[type="email"]');
+                if (input.value.trim()) {
+                    alert('✅ تم الاشتراك بنجاح في النشرة البريدية!');
+                    input.value = '';
+                } else {
+                    alert('الرجاء إدخال بريد إلكتروني صحيح.');
+                }
+            });
+        }
+
+        // ===== ACTIVE NAV LINK ON SCROLL =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinksAll = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', function() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinksAll.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ===== PARALLAX EFFECT on Hero =====
+        window.addEventListener('scroll', function() {
+            const hero = document.querySelector('.hero');
+            const scrolled = window.pageYOffset;
+            if (hero && scrolled < window.innerHeight) {
+                const bg = hero.querySelector('.hero-bg');
+                if (bg) {
+                    bg.style.transform = 'translateY(' + scrolled * 0.08 + 'px)';
+                    bg.style.opacity = 1 - (scrolled / window.innerHeight) * 0.5;
+                }
+            }
+        });
+
+        // ===== MICRO-INTERACTION: Button ripple effect =====
+        document.querySelectorAll('.btn-primary, .btn-secondary, .btn-red').forEach(btn => {
+            btn.addEventListener('mousedown', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const ripple = document.createElement('span');
+                ripple.style.cssText = `
+                            position: absolute;
+                            width: 60px;
+                            height: 60px;
+                            border-radius: 50%;
+                            background: rgba(255,255,255,0.15);
+                            top: ${y - 30}px;
+                            left: ${x - 30}px;
+                            transform: scale(0);
+                            animation: rippleAnim 0.6s ease-out forwards;
+                            pointer-events: none;
+                            z-index: 0;
+                        `;
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 700);
+            });
+        });
+
+        // Add ripple keyframes dynamically
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+                    @keyframes rippleAnim {
+                        to { transform: scale(4); opacity: 0; }
+                    }
+                `;
+        document.head.appendChild(styleSheet);
+
+        // ===== PERFORMANCE: Lazy load images =====
+        if ('IntersectionObserver' in window) {
+            const imgObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        const src = img.getAttribute('data-src');
+                        if (src) {
+                            img.src = src;
+                            img.removeAttribute('data-src');
+                        }
+                        imgObserver.unobserve(img);
+                    }
+                });
+            });
+            document.querySelectorAll('img[data-src]').forEach(img => imgObserver.observe(img));
+        }
+
+        // ===== KEYBOARD ACCESSIBILITY for mobile menu =====
+        mobileBtn.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.click();
+            }
+        });
+
+        console.log('🍽️ مطعم الذهب - موقع فاخر لتجربة طعام لا تُنسى');
+        console.log('✨ تم التطوير باستخدام HTML5, CSS3, JavaScript & Tailwind CSS');
+    });
+</script>
+
+</body>
+</html>
